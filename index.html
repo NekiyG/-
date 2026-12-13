@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19161b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Калорії">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Калорії по фото</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17120f);--ink:light-dark(#1d1a16,#f6efe9);--mut:light-dark(#6d655d,#b5aaa0);--red:#ff5a36;--redd:light-dark(#ff5a36,#c8381a);--yel:#ffc93c;--plum:light-dark(#5b2a86,#c9a3ef);--card:light-dark(#fff4ee,#241b16);--line:light-dark(#f0ddd2,#3a2c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,5vw,44px);font-weight:700}
+h2{font-size:22px;font-weight:500;margin-bottom:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{background:var(--redd);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 28px}
+.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+main{padding-bottom:calc(48px + env(safe-area-inset-bottom))!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.day{display:flex;align-items:center;gap:6px;font-weight:600}
+.day button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+.day button:disabled{opacity:.35;cursor:default}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:20px}
+.ring{position:relative;width:190px;height:190px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .num{font-size:38px}
+.ring small{opacity:.9;font-size:14px}
+.macros{display:grid;gap:12px}
+.mac{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:600}
+.bar{height:12px;background:rgba(255,255,255,.22);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yel);border-radius:6px;transition:width .4s}
+.goal{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:4px}
+.goal input{width:90px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:8px 10px;font:600 16px Manrope}
+main{padding:28px 0 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px}
+.drop{display:grid;place-items:center;text-align:center;gap:8px;min-height:260px;border:3px dashed var(--red);border-radius:22px;background:var(--card);cursor:pointer;padding:24px;position:relative;overflow:hidden}
+.drop.over{background:light-dark(#ffe6dc,#3a2219)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop .ic{width:64px;height:64px}
+.drop b{font-size:18px}
+.drop span{color:var(--mut);font-size:14px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+textarea,select,.it input{font:16px Manrope;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:56px;resize:vertical}
+button{font:700 16px Manrope;cursor:pointer}
+.go{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--ink);color:var(--bg)}
+.go:disabled{opacity:.4;cursor:default}
+.sec{background:transparent;border:2px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 16px}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.msg{margin-top:12px;font-size:14px;color:var(--mut)}
+.msg.err{color:var(--redd);font-weight:600}
+.res{margin-top:22px;border-top:2px solid var(--line);padding-top:20px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 92px auto 44px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it .n{font-weight:700}
+.it .m{font-size:13px;color:var(--mut)}
+.it .k{font-weight:800;white-space:nowrap}
+.it .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:18px}
+.it input{padding:8px;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0;gap:10px;flex-wrap:wrap}
+.tot .num{font-size:30px;color:var(--redd)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row select{flex:1 1 140px;width:auto}
+.row .go{flex:2 1 180px;margin:0;background:var(--redd);color:#fff}
+.note{font-size:14px;color:var(--mut);margin-top:6px}
+.meal{display:grid;grid-template-columns:64px minmax(0,1fr) auto 44px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.meal img,.meal .ph{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--card)}
+.meal .t{font-size:13px;color:var(--mut)}
+.meal .n{font-weight:700;overflow-wrap:anywhere}
+.meal .k{font-family:Unbounded,sans-serif;font-size:17px;white-space:nowrap}
+.meal .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink)}
+.empty{color:var(--mut);padding:18px;border-radius:16px;background:var(--card)}
+.small{font-size:13px;color:var(--mut);margin-top:14px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+.goal .lnk{background:#fff;color:var(--redd);border:0;border-radius:10px;min-height:40px;padding:0 14px;font:700 15px Manrope}
+.calc{background:var(--yel);color:#1d1a16;padding:24px 0}
+.calc h2{margin-bottom:6px}
+.calc .sub{margin:0 0 16px;font-size:15px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cg label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.cg input,.cg select{font:16px Manrope;color:#1d1a16;background:#fff;border:2px solid #1d1a16;border-radius:12px;padding:10px 12px;width:100%;min-height:46px}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:46px;border:2px solid #1d1a16;background:#fff;color:#1d1a16;border-radius:12px}
+.seg button[aria-pressed=true]{background:#1d1a16;color:#fff}
+.cres{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.cres div{background:#fff;border-radius:14px;padding:12px 14px}
+.cres b{display:block;font:500 24px Unbounded,sans-serif}.cres span{font-size:13px}
+.cres .main{background:#1d1a16;color:#fff}
+.cact{display:flex;gap:10px;flex-wrap:wrap}.cact button{min-height:48px;border-radius:14px;padding:0 20px;border:2px solid #1d1a16}
+.cact .ok{background:#1d1a16;color:#fff}.cact .no{background:transparent;color:#1d1a16}
+.calc .small{color:#4a4036}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);justify-items:center}.macros{width:100%}.ring{width:170px;height:170px}}
+@media(max-width:420px){.it{grid-template-columns:minmax(0,1fr) 80px 44px}.it .k{grid-column:1;grid-row:2;font-size:14px}}
+
+/* ---- темна тема ---- */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#111013;--ink:#f3eee8;--mut:#a39a92;--redd:#ff5a36;--card:#1c1a1f;--line:#2d2a31;--plum:#c9a3ef;--low:#7d8590}
+header{background:#19161b;border-bottom:1px solid var(--line)}
+.day button,.goal input{background:#26222a}
+.goal .lnk{background:var(--red);color:#fff}
+.bar{background:#2d2a31}
+.drop.over{background:#2a1d1a}
+.go{background:var(--red);color:#fff}
+textarea,select,.it input{background:#18161b}
+.calc{background:#17151a;color:var(--ink);border-bottom:1px solid var(--line)}
+.cg input,.cg select{background:#111013;color:var(--ink);border-color:var(--line)}
+.seg button{background:#111013;color:var(--ink);border-color:var(--line)}
+.seg button[aria-pressed=true]{background:var(--yel);color:#1d1a16;border-color:var(--yel)}
+.cres div{background:#232027}
+.cres .main{background:var(--yel);color:#1d1a16}
+.cact button{border-color:var(--line)}
+.cact .ok{background:var(--yel);color:#1d1a16;border-color:var(--yel)}
+.cact .no{color:var(--ink)}
+.calc .small{color:var(--mut)}
+/* ---- календар ---- */
+.cal{margin-bottom:30px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.chead h2{margin:0;text-align:center}
+.chead button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:20px}
+.chead button:disabled{opacity:.35;cursor:default}
+.wd,.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{margin-bottom:4px}.wd span{font-size:12px;color:var(--mut);text-align:center}
+.cd{position:relative;min-height:60px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 2px 10px;display:grid;align-content:start;justify-items:center;gap:2px;overflow:hidden;font:700 14px Manrope}
+.cd small{font-size:11px;color:var(--mut);font-weight:600;white-space:nowrap}
+.cd i{position:absolute;left:0;bottom:0;height:4px;background:var(--low)}
+.cd.ok i{background:var(--yel)}.cd.ok small{color:var(--yel)}
+.cd.over i{background:var(--red)}.cd.over small{color:var(--red)}
+.cd.today{border-color:var(--yel)}
+.cd.sel{background:#2c2731;border-color:var(--ink)}
+.cd:disabled{opacity:.3;cursor:default}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:12px 0}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.cstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cstats div{background:var(--card);border-radius:12px;padding:10px 12px}
+.cstats b{display:block;font:500 20px Unbounded,sans-serif}
+.cstats span{font-size:12px;color:var(--mut)}
+.dsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.dsum div{background:var(--card);border-radius:12px;padding:8px 10px}
+.dsum b{display:block;font:500 17px Unbounded,sans-serif}.dsum span{font-size:12px;color:var(--mut)}
+.grp{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin-top:16px;font-weight:700;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.grp span+span{color:var(--mut);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <h1>Калорії по фото</h1>
+   <div class="day"><button id="prev" aria-label="Попередній день">‹</button><span id="dlabel">Сьогодні</span><button id="next" aria-label="Наступний день">›</button></div>
+  </div>
+  <div class="hero">
+   <div class="ring">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="43" fill="none" stroke="#ffc93c" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 270.2"/></svg>
+    <div class="c"><span class="num" id="eaten">0</span><small id="left">з 2000 ккал</small></div>
+   </div>
+   <div class="macros">
+    <div class="mac"><span>Білки</span><div class="bar"><i id="bp"></i></div><span id="vp">0 г</span></div>
+    <div class="mac"><span>Жири</span><div class="bar"><i id="bf"></i></div><span id="vf">0 г</span></div>
+    <div class="mac"><span>Вуглеводи</span><div class="bar"><i id="bc"></i></div><span id="vc">0 г</span></div>
+    <div class="goal"><label for="goal">Денна норма, ккал</label><input id="goal" type="number" inputmode="numeric" min="800" max="6000" step="50" value="2000"><button class="lnk" id="openCalc" aria-expanded="false" aria-controls="calc">Розрахувати під себе</button></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="calc" id="calc" hidden>
+ <div class="wrap">
+  <h2>Калькулятор денної норми</h2>
+  <p class="sub">Формула Міффліна–Сан Жеора з поправкою на активність і ціль.</p>
+  <form id="cform" class="cg">
+   <label>Стать<div class="seg" id="sex"><button type="button" data-v="m" aria-pressed="true">Чоловік</button><button type="button" data-v="f" aria-pressed="false">Жінка</button></div></label>
+   <label>Вік, років<input id="age" type="number" inputmode="numeric" min="14" max="100" placeholder="19" required></label>
+   <label>Зріст, см<input id="hgt" type="number" inputmode="numeric" min="120" max="230" placeholder="175" required></label>
+   <label>Вага, кг<input id="wgt" type="number" inputmode="decimal" min="35" max="250" step="0.1" placeholder="70" required></label>
+   <label>Активність<select id="act">
+    <option value="1.2">Сидячий спосіб життя</option>
+    <option value="1.375" selected>Легка: 1–3 тренування на тиждень</option>
+    <option value="1.55">Середня: 3–5 тренувань</option>
+    <option value="1.725">Висока: 6–7 тренувань</option>
+    <option value="1.9">Дуже висока: фізична робота + спорт</option></select></label>
+   <label>Ціль<select id="aim">
+    <option value="cut">Схуднути (сушка)</option>
+    <option value="keep" selected>Тримати вагу</option>
+    <option value="muscle">Набір м’язів (без жиру)</option>
+    <option value="mass">Набір маси</option></select></label>
+  </form>
+  <div class="cres" id="cres"></div>
+  <div class="cact"><button class="ok" id="applyCalc">Встановити як норму</button><button class="no" id="closeCalc">Закрити</button></div>
+  <p class="small">Оцінка для здорових дорослих. При хворобах, вагітності чи серйозних цілях краще порадитися з лікарем або дієтологом.</p>
+ </div>
+</section>
+
+<main class="wrap">
+ <section>
+  <h2>Нова страва</h2>
+  <label class="drop" id="drop" for="file">
+   <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h10l5-7h18l5 7h10v30H8z"/><circle cx="32" cy="36" r="10"/></svg>
+   <b>Сфотографуй або обери фото їжі</b>
+   <span>Можна перетягнути файл сюди</span>
+   <input id="file" type="file" accept="image/*">
+  </label>
+  <label class="f" for="hint">Уточнення (необов’язково)</label>
+  <textarea id="hint" placeholder="Напр.: порція ~300 г, смажене на олії, без цукру"></textarea>
+  <button class="go" id="analyze" disabled>Порахувати калорії</button>
+  <div class="msg" id="msg"></div>
+
+  <div class="res" id="res" hidden>
+   <h2 id="rtitle">Що на фото</h2>
+   <div id="items"></div>
+   <div class="tot"><span>Разом</span><span class="num" id="rtot">0 ккал</span></div>
+   <div class="note" id="rnote"></div>
+   <div class="row" style="margin-top:14px">
+    <select id="mtype" aria-label="Прийом їжі"><option>Сніданок</option><option>Обід</option><option>Вечеря</option><option>Перекус</option></select>
+    <button class="go" id="add">Додати в щоденник</button>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="cal" id="calendar">
+   <div class="chead"><button id="cprev" aria-label="Попередній місяць">‹</button><h2 id="cmonth">Календар</h2><button id="cnext" aria-label="Наступний місяць">›</button></div>
+   <div class="wd"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+   <div class="cgrid" id="cgrid"></div>
+   <div class="legend"><span style="--c:var(--yel)">У нормі ±10%</span><span style="--c:var(--low)">Менше норми</span><span style="--c:var(--red)">Перевищено</span></div>
+   <div class="cstats" id="cstats"></div>
+  </div>
+  <h2 id="dtitle">Щоденник</h2>
+  <div class="dsum" id="dsum"></div>
+  <div id="list"></div>
+  <p class="small">Щоденник зберігається на цьому пристрої. Оцінка ШІ приблизна (±20%), ваги можна виправити перед додаванням.</p>
+ </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
